@@ -1,6 +1,23 @@
-# IdrAiFrontend
+# IDR AI Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.0.
+## Project Overview
+
+**IDR AI Dashboard** is an intelligent dispute resolution prediction system that leverages artificial intelligence to analyze and predict outcomes of independent dispute resolution cases. The application provides healthcare professionals and dispute resolution specialists with AI-powered insights and analytics for better case management and decision-making.
+
+### Key Features
+- **Interactive Dashboard**: Real-time visualization of case data and predictions
+- **AI-Powered Predictions**: Uses OpenAI's advanced models to predict dispute outcomes
+- **Case Analysis**: Comprehensive analysis of historical cases to identify patterns
+- **Material Design UI**: Modern, responsive interface built with Angular Material
+- **Server-Side Rendering**: Optimized performance with Angular SSR
+
+### Tech Stack
+- **Framework**: Angular 21
+- **UI Library**: Angular Material
+- **Visualization**: ngx-charts, D3.js
+- **Styling**: SCSS
+- **Backend Communication**: HttpClient with RxJS
+- **SSR**: Angular Universal
 
 ## Development server
 
