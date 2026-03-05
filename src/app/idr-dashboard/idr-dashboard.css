@@ -1,104 +1,325 @@
 .idr-dashboard {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
+  display: block;
   padding: 2rem;
   min-height: 100vh;
   font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
-  background: linear-gradient(135deg, #f0f9ff, #e0f2fe); /* blue gradient */
+  background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
   box-sizing: border-box;
 }
- 
-/* Card styling (form + results) */
+
+/* Form Section */
+.form-section {
+  margin-bottom: 2rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+mat-form-field.half-width {
+  width: 100%;
+}
+
+mat-form-field.full-width {
+  width: 100%;
+  margin-bottom: 1.2rem;
+}
+
+/* Card styling */
 mat-card {
   border-radius: 16px;
   padding: 1.5rem;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
   background: #ffffff;
-  border-left: 6px solid #0284c7; /* teal accent */
+  border-left: 6px solid #0284c7;
   display: flex;
   flex-direction: column;
+  margin-bottom: 2rem;
 }
- 
-/* Titles */
+
 mat-card-title {
   font-size: 1.4rem;
   font-weight: 600;
-  color: #0f172a; /* near-black */
-  margin-bottom: 1rem;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
   border-bottom: 2px solid #e2e8f0;
   padding-bottom: 0.5rem;
 }
- 
-/* Form fields */
-mat-form-field.full-width {
-  width: 100%;
-  margin-bottom: 1.2rem;
+
+mat-card-subtitle {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-bottom: 1rem;
 }
- 
+
 /* Form labels */
 mat-label {
-  color: #0369a1; /* healthcare teal */
+  color: #0369a1;
   font-weight: 500;
 }
- 
-/* Submit button */
+
+/* Button Section */
+.button-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
 button[mat-raised-button] {
-  margin-top: 1rem;
   border-radius: 10px;
-  padding: 0.8rem 1.2rem;
+  padding: 0.8rem 1.5rem;
   font-weight: 600;
   font-size: 1rem;
-  background: linear-gradient(135deg, #0ea5e9, #0284c7); /* healthcare blue */
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
   color: #fff;
   box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
   transition: all 0.3s ease;
 }
- 
-button[mat-raised-button]:hover {
+
+button[mat-raised-button]:hover:not(:disabled) {
   background: linear-gradient(135deg, #0369a1, #075985);
   transform: translateY(-2px);
 }
- 
-/* Results area */
-.results p {
-  font-size: 1rem;
-  font-weight: 500;
-  margin: 0.4rem 0;
-  color: #1e293b;
+
+button[mat-raised-button]:disabled {
+  opacity: 0.6;
 }
- 
-/* Highlight Provider and Payer differently */
-.results p:first-child {
-  color: #0d9488; /* teal for provider */
-  font-weight: 600;
+
+/* Summary Card */
+.summary-card {
+  background: linear-gradient(135deg, #f0fdf4, #dbeafe);
+  border-left: 6px solid #10b981;
 }
-.results p:last-child {
-  color: #4338ca; /* indigo for payer */
-  font-weight: 600;
+
+.prediction-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin: 1rem 0;
 }
- 
-/* Chart container */
-canvas {
-  max-width: 100%;
-  height: 300px !important;
-  margin-top: 1.2rem;
+
+.prediction-box {
+  padding: 1.5rem;
   border-radius: 12px;
   background: #f8fafc;
-  padding: 0.5rem;
+  border: 2px solid #e2e8f0;
+  text-align: center;
+  transition: all 0.3s ease;
 }
- 
-/* Mobile layout */
+
+.prediction-box.winner {
+  background: #dbeafe;
+  border-color: #0284c7;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
+  transform: scale(1.05);
+}
+
+.prediction-percentage {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #0284c7;
+  margin-bottom: 0.5rem;
+}
+
+.prediction-label {
+  font-size: 0.9rem;
+  color: #475569;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.confidence-box {
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: #fef3c7;
+  border: 2px solid #fcd34d;
+  text-align: center;
+}
+
+.confidence-level {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.confidence-level.high {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.confidence-level.medium {
+  background: #fed7aa;
+  color: #b45309;
+}
+
+.confidence-level.low {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.confidence-label {
+  font-size: 0.9rem;
+  color: #b45309;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Chart Container */
+.chart-container {
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+}
+
+ngx-charts-pie-chart {
+  max-width: 100%;
+  margin: 1rem 0;
+}
+
+/* Expansion Panels */
+mat-expansion-panel {
+  margin-bottom: 1rem;
+  border-radius: 10px;
+}
+
+mat-expansion-panel-header {
+  background: #f8fafc;
+}
+
+mat-panel-title {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* Reasoning Section */
+.reasoning-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 1rem 0;
+}
+
+.reasoning-item {
+  padding: 1rem;
+  background: #f0f9ff;
+  border-radius: 10px;
+  border-left: 4px solid #0284c7;
+}
+
+.reasoning-item strong {
+  color: #0369a1;
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.reasoning-item p {
+  color: #475569;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Similar Cases */
+.similar-cases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin: 1rem 0;
+}
+
+.case-item {
+  padding: 1.5rem;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 2px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.case-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.case-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.case-header strong {
+  color: #0f172a;
+  font-size: 1.1rem;
+}
+
+.case-outcome {
+  display: flex;
+  gap: 0.5rem;
+}
+
+mat-chip {
+  padding: 0.3rem 0.8rem !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+}
+
+mat-chip.provider-won {
+  background-color: #dbeafe !important;
+  color: #0369a1 !important;
+}
+
+mat-chip.payer-won {
+  background-color: #e0e7ff !important;
+  color: #4338ca !important;
+}
+
+.case-details {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+.case-details strong {
+  color: #0f172a;
+}
+
+/* Result Section */
+.result-section {
+  display: block;
+}
+
+/* Spinner */
+.spinner {
+  margin-left: 1rem !important;
+}
+
+/* Mobile Layout */
 @media (max-width: 900px) {
-  .idr-dashboard {
+  .form-row {
     grid-template-columns: 1fr;
   }
- 
-  ngx-charts-pie-chart {
-    display: block;
-    margin-top: 1.2rem;
-    border-radius: 12px;
-    background: #f8fafc;
-    padding: 0.5rem;
+
+  .prediction-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reasoning-section {
+    grid-template-columns: 1fr;
+  }
+
+  .similar-cases {
+    grid-template-columns: 1fr;
   }
 }

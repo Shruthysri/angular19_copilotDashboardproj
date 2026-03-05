@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
  
 // Angular Material
 import { MatCardModule } from '@angular/material/card';
@@ -9,10 +10,13 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatExpansionModule } from '@angular/material/expansion';
+import { MatChipsModule } from '@angular/material/chips';
+ 
  // NGX-Charts
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 // split type-only imports from value imports to satisfy strict/module settings
-import type { AiDecision, ClaimType, DisputeRequest } from '../models';
+import type { AiDecision, ClaimType, DisputeRequest, ProviderSpecialty } from '../models';
 import { Services } from '../services';
 
 @Component({
@@ -20,6 +24,7 @@ import { Services } from '../services';
   standalone: true,
   imports: [
     CommonModule,
+    HttpClientModule,
     ReactiveFormsModule,
     MatCardModule,
     MatFormFieldModule,
@@ -27,6 +32,8 @@ import { Services } from '../services';
     MatSelectModule,
     MatButtonModule,
     MatProgressSpinnerModule,
+    MatExpansionModule,
+    MatChipsModule,
     NgxChartsModule
   ],
   templateUrl: './idr-dashboard.html',
@@ -43,6 +50,14 @@ export class IdrDashboard implements OnInit {
   colorScheme = {
     domain: ['#0d9488', '#4338ca'] // teal for provider, indigo for payer
   };
+
+  specialties: ProviderSpecialty[] = [
+    'Primary Care',
+    'Specialist',
+    'Emergency',
+    'Surgery',
+    'Other'
+  ];
  
   constructor(private fb: FormBuilder, private ai: Services) {}
  
@@ -56,6 +71,8 @@ export class IdrDashboard implements OnInit {
       claimType: ['Out-of-Network' as ClaimType, [Validators.required]],
       providerCharge: [500, [Validators.required, Validators.min(1)]],
       payerOffer: [300, [Validators.required, Validators.min(0)]],
+      providerSpecialty: ['Primary Care' as ProviderSpecialty],
+      patientAge: [45],
     });
   }
  
@@ -81,6 +98,7 @@ export class IdrDashboard implements OnInit {
       },
       error: (err: any) => {
         console.error('AI analysis error:', err);
+        alert('Error: ' + (err.message || 'Failed to analyze dispute'));
         this.isLoading = false;
       }
     });
@@ -94,3 +112,4 @@ export class IdrDashboard implements OnInit {
     return Math.round((this.decision?.payerProbability ?? 0) * 100);
   }
 }
+

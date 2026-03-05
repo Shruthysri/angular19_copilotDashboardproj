@@ -1,71 +1,117 @@
 <div class="idr-dashboard">
   <div class="form-section">
     <mat-card>
-      <mat-card-title>Dispute Entry Form</mat-card-title>
+      <mat-card-title>IDR Dispute Analysis - Powered by AI</mat-card-title>
+      <mat-card-subtitle>Enter dispute details for AI-powered outcome prediction</mat-card-subtitle>
       <mat-card-content>
         <form [formGroup]="form" (ngSubmit)="submit()">
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Provider Name</mat-label>
-            <input matInput formControlName="providerName" />
-          </mat-form-field>
- 
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Payer Name</mat-label>
-            <input matInput formControlName="payerName" />
-          </mat-form-field>
- 
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Service Code</mat-label>
-            <input matInput formControlName="serviceCode" />
-          </mat-form-field>
- 
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Date of Service</mat-label>
-            <input matInput type="date" formControlName="dateOfService" />
-          </mat-form-field>
- 
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Location</mat-label>
-            <input matInput formControlName="location" />
-          </mat-form-field>
- 
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Claim Type</mat-label>
-            <mat-select formControlName="claimType">
-              <mat-option value="Out-of-Network">Out-of-Network</mat-option>
-              <mat-option value="In-Network">In-Network</mat-option>
-            </mat-select>
-          </mat-form-field>
- 
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Provider Charge</mat-label>
-            <input matInput type="number" formControlName="providerCharge" />
-          </mat-form-field>
- 
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Payer Offer</mat-label>
-            <input matInput type="number" formControlName="payerOffer" />
-          </mat-form-field>
- 
-          <button mat-raised-button color="primary" type="submit" [disabled]="isLoading">
-            Submit
-          </button>
- 
-          <mat-spinner *ngIf="isLoading" diameter="30" class="spinner"></mat-spinner>
+          <!-- Row 1: Provider & Payer -->
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="half-width">
+              <mat-label>Provider Name</mat-label>
+              <input matInput formControlName="providerName" />
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="half-width">
+              <mat-label>Payer Name</mat-label>
+              <input matInput formControlName="payerName" />
+            </mat-form-field>
+          </div>
+
+          <!-- Row 2: Service Code & Specialty -->
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="half-width">
+              <mat-label>Service Code</mat-label>
+              <input matInput formControlName="serviceCode" />
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="half-width">
+              <mat-label>Provider Specialty</mat-label>
+              <mat-select formControlName="providerSpecialty">
+                <mat-option *ngFor="let specialty of specialties" [value]="specialty">
+                  {{ specialty }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <!-- Row 3: Date & Patient Age -->
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="half-width">
+              <mat-label>Date of Service</mat-label>
+              <input matInput type="date" formControlName="dateOfService" />
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="half-width">
+              <mat-label>Patient Age</mat-label>
+              <input matInput type="number" formControlName="patientAge" />
+            </mat-form-field>
+          </div>
+
+          <!-- Row 4: Location & Claim Type -->
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="half-width">
+              <mat-label>Location</mat-label>
+              <input matInput formControlName="location" />
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="half-width">
+              <mat-label>Claim Type</mat-label>
+              <mat-select formControlName="claimType">
+                <mat-option value="Out-of-Network">Out-of-Network</mat-option>
+                <mat-option value="In-Network">In-Network</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <!-- Row 5: Charges -->
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="half-width">
+              <mat-label>Provider Charge ($)</mat-label>
+              <input matInput type="number" formControlName="providerCharge" />
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="half-width">
+              <mat-label>Payer Offer ($)</mat-label>
+              <input matInput type="number" formControlName="payerOffer" />
+            </mat-form-field>
+          </div>
+
+          <div class="button-section">
+            <button mat-raised-button color="primary" type="submit" [disabled]="isLoading">
+              <span *ngIf="!isLoading">Analyze Dispute</span>
+              <span *ngIf="isLoading">Analyzing...</span>
+            </button>
+            <mat-spinner *ngIf="isLoading" diameter="30" class="spinner"></mat-spinner>
+          </div>
         </form>
       </mat-card-content>
     </mat-card>
   </div>
  
-  <!-- ✅ Only show chart if pieData has valid values -->
-  <!-- pieData is initialized as an array, so optional chaining is unnecessary -->
-  <div class="result-section" *ngIf="pieData.length">
-    <mat-card>
-      <mat-card-title>AI Decision Summary</mat-card-title>
+  <!-- Results Section -->
+  <div class="result-section" *ngIf="decision && pieData.length">
+    <!-- Quick Summary Card -->
+    <mat-card class="summary-card">
       <mat-card-content>
-        <p><strong>Provider Win Probability:</strong> {{ providerPct }}%</p>
-        <p><strong>Payer Win Probability:</strong> {{ payerPct }}%</p>
- 
+        <div class="prediction-grid">
+          <div class="prediction-box" [class.winner]="decision.predictedWinner === 'Provider'">
+            <div class="prediction-percentage">{{ providerPct }}%</div>
+            <div class="prediction-label">Provider Wins</div>
+          </div>
+          <div class="prediction-box" [class.winner]="decision.predictedWinner === 'Payer'">
+            <div class="prediction-percentage">{{ payerPct }}%</div>
+            <div class="prediction-label">Payer Wins</div>
+          </div>
+          <div class="confidence-box">
+            <div class="confidence-level" [class]="decision.confidence.toLowerCase()">
+              {{ decision.confidence }}
+            </div>
+            <div class="confidence-label">Confidence</div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Chart -->
+    <mat-card>
+      <mat-card-title>Outcome Probability Distribution</mat-card-title>
+      <mat-card-content class="chart-container">
         <ngx-charts-pie-chart
           [results]="pieData"
           [doughnut]="true"
@@ -73,8 +119,94 @@
           [labels]="true"
           [explodeSlices]="false"
           [gradient]="false"
-          [view]="[600,400]">
+          [view]="[600, 400]">
         </ngx-charts-pie-chart>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Detailed Analysis with Expansion Panels -->
+    <mat-card>
+      <mat-card-title>Detailed Analysis</mat-card-title>
+      <mat-card-content>
+        <mat-accordion>
+          <!-- AI Explanation -->
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                🤖 AI Prediction Summary
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <p>{{ decision.explanation }}</p>
+          </mat-expansion-panel>
+
+          <!-- Reasoning Details -->
+          <mat-expansion-panel *ngIf="decision.reasoning">
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                📊 Detailed Reasoning
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <div class="reasoning-section">
+              <div class="reasoning-item">
+                <strong>Gap Analysis:</strong>
+                <p>{{ decision.reasoning.gapAnalysis }}</p>
+              </div>
+              <div class="reasoning-item">
+                <strong>Historical Trend:</strong>
+                <p>{{ decision.reasoning.historicalTrend }}</p>
+              </div>
+              <div class="reasoning-item">
+                <strong>Market Factor:</strong>
+                <p>{{ decision.reasoning.marketFactor }}</p>
+              </div>
+              <div class="reasoning-item">
+                <strong>AI Insight:</strong>
+                <p>{{ decision.reasoning.aiInsight }}</p>
+              </div>
+            </div>
+          </mat-expansion-panel>
+
+          <!-- Similar Cases -->
+          <mat-expansion-panel *ngIf="decision.similarCases && decision.similarCases.length > 0">
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                📋 Similar Historical Cases ({{ decision.similarCases.length }})
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <div class="similar-cases">
+              <div class="case-item" *ngFor="let caseData of decision.similarCases">
+                <div class="case-header">
+                  <strong>{{ caseData.caseId }}</strong>
+                  <mat-chip-set class="case-outcome">
+                    <mat-chip [class.provider-won]="caseData.outcome === 'Provider'"
+                              [class.payer-won]="caseData.outcome === 'Payer'">
+                      {{ caseData.outcome }} Won
+                    </mat-chip>
+                  </mat-chip-set>
+                </div>
+                <div class="case-details">
+                  <span>Similarity: <strong>{{ caseData.similarity }}%</strong></span>
+                  <span *ngIf="caseData.settlementAmount">
+                    Final Amount: <strong>${{ caseData.settlementAmount | number }}</strong>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </mat-expansion-panel>
+
+          <!-- Next Steps -->
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                ➡️ Recommended Next Steps
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <p>{{ decision.nextStep }}</p>
+            <p *ngIf="decision.historicalReferenceRange">
+              <strong>Historical Reference Range:</strong> {{ decision.historicalReferenceRange }}
+            </p>
+          </mat-expansion-panel>
+        </mat-accordion>
       </mat-card-content>
     </mat-card>
   </div>

@@ -5,7 +5,7 @@ import { IdrDashboard } from "./idr-dashboard/idr-dashboard";
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, IdrDashboard],
+  imports: [IdrDashboard],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
