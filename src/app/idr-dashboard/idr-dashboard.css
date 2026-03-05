@@ -1,0 +1,104 @@
+.idr-dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  padding: 2rem;
+  min-height: 100vh;
+  font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  background: linear-gradient(135deg, #f0f9ff, #e0f2fe); /* blue gradient */
+  box-sizing: border-box;
+}
+ 
+/* Card styling (form + results) */
+mat-card {
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+  border-left: 6px solid #0284c7; /* teal accent */
+  display: flex;
+  flex-direction: column;
+}
+ 
+/* Titles */
+mat-card-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #0f172a; /* near-black */
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 0.5rem;
+}
+ 
+/* Form fields */
+mat-form-field.full-width {
+  width: 100%;
+  margin-bottom: 1.2rem;
+}
+ 
+/* Form labels */
+mat-label {
+  color: #0369a1; /* healthcare teal */
+  font-weight: 500;
+}
+ 
+/* Submit button */
+button[mat-raised-button] {
+  margin-top: 1rem;
+  border-radius: 10px;
+  padding: 0.8rem 1.2rem;
+  font-weight: 600;
+  font-size: 1rem;
+  background: linear-gradient(135deg, #0ea5e9, #0284c7); /* healthcare blue */
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+  transition: all 0.3s ease;
+}
+ 
+button[mat-raised-button]:hover {
+  background: linear-gradient(135deg, #0369a1, #075985);
+  transform: translateY(-2px);
+}
+ 
+/* Results area */
+.results p {
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0.4rem 0;
+  color: #1e293b;
+}
+ 
+/* Highlight Provider and Payer differently */
+.results p:first-child {
+  color: #0d9488; /* teal for provider */
+  font-weight: 600;
+}
+.results p:last-child {
+  color: #4338ca; /* indigo for payer */
+  font-weight: 600;
+}
+ 
+/* Chart container */
+canvas {
+  max-width: 100%;
+  height: 300px !important;
+  margin-top: 1.2rem;
+  border-radius: 12px;
+  background: #f8fafc;
+  padding: 0.5rem;
+}
+ 
+/* Mobile layout */
+@media (max-width: 900px) {
+  .idr-dashboard {
+    grid-template-columns: 1fr;
+  }
+ 
+  ngx-charts-pie-chart {
+    display: block;
+    margin-top: 1.2rem;
+    border-radius: 12px;
+    background: #f8fafc;
+    padding: 0.5rem;
+  }
+}

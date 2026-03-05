@@ -1,0 +1,81 @@
+<div class="idr-dashboard">
+  <div class="form-section">
+    <mat-card>
+      <mat-card-title>Dispute Entry Form</mat-card-title>
+      <mat-card-content>
+        <form [formGroup]="form" (ngSubmit)="submit()">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Provider Name</mat-label>
+            <input matInput formControlName="providerName" />
+          </mat-form-field>
+ 
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Payer Name</mat-label>
+            <input matInput formControlName="payerName" />
+          </mat-form-field>
+ 
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Service Code</mat-label>
+            <input matInput formControlName="serviceCode" />
+          </mat-form-field>
+ 
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Date of Service</mat-label>
+            <input matInput type="date" formControlName="dateOfService" />
+          </mat-form-field>
+ 
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Location</mat-label>
+            <input matInput formControlName="location" />
+          </mat-form-field>
+ 
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Claim Type</mat-label>
+            <mat-select formControlName="claimType">
+              <mat-option value="Out-of-Network">Out-of-Network</mat-option>
+              <mat-option value="In-Network">In-Network</mat-option>
+            </mat-select>
+          </mat-form-field>
+ 
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Provider Charge</mat-label>
+            <input matInput type="number" formControlName="providerCharge" />
+          </mat-form-field>
+ 
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Payer Offer</mat-label>
+            <input matInput type="number" formControlName="payerOffer" />
+          </mat-form-field>
+ 
+          <button mat-raised-button color="primary" type="submit" [disabled]="isLoading">
+            Submit
+          </button>
+ 
+          <mat-spinner *ngIf="isLoading" diameter="30" class="spinner"></mat-spinner>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+ 
+  <!-- ✅ Only show chart if pieData has valid values -->
+  <!-- pieData is initialized as an array, so optional chaining is unnecessary -->
+  <div class="result-section" *ngIf="pieData.length">
+    <mat-card>
+      <mat-card-title>AI Decision Summary</mat-card-title>
+      <mat-card-content>
+        <p><strong>Provider Win Probability:</strong> {{ providerPct }}%</p>
+        <p><strong>Payer Win Probability:</strong> {{ payerPct }}%</p>
+ 
+        <ngx-charts-pie-chart
+          [results]="pieData"
+          [doughnut]="true"
+          [legend]="true"
+          [labels]="true"
+          [explodeSlices]="false"
+          [gradient]="false"
+          [view]="[600,400]">
+        </ngx-charts-pie-chart>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
